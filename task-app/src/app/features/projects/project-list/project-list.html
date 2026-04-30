@@ -1,0 +1,59 @@
+<div class="saas-page">
+  <div class="page-bg"></div>
+
+  <div class="page-header">
+    <div class="title-wrap">
+      <h2 class="page-title">Projects</h2>
+      <p class="page-subtitle">
+        Create projects and jump into details in one click.
+      </p>
+    </div>
+
+    <div class="glass form-card">
+      <div class="form-grid">
+
+        <!-- ✅ name -->
+        <div class="input-wrap">
+          <input
+            class="input"
+            [ngModel]="project().name"
+            (ngModelChange)="project.update(p => ({ ...p, name: $event }))"
+            placeholder="Project Name">
+          <span class="hint">Name</span>
+        </div>
+
+        <!-- ✅ description -->
+        <div class="input-wrap">
+          <input
+            class="input"
+            [ngModel]="project().description"
+            (ngModelChange)="project.update(p => ({ ...p, description: $event }))"
+            placeholder="Description">
+          <span class="hint">Description</span>
+        </div>
+
+        <button class="btn btn-primary" (click)="addProject()">
+          Add Project
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="projects-grid">
+    <div class="project-card glass" *ngFor="let p of projects()">
+
+      <div class="project-name">{{ p.name }}</div>
+
+      <button
+        class="btn btn-ghost"
+        [routerLink]="['/projects', p.id]">
+        View Details
+      </button>
+
+      <hr>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,148 @@
+:host {
+  display: block;
+  color: #e9eefc;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+}
+
+.saas-page {
+  position: relative;
+  min-height: calc(100vh - 0px);
+  padding: 24px;
+  background: radial-gradient(1200px 600px at 20% 10%, rgba(120, 170, 255, 0.18), transparent 60%),
+              radial-gradient(900px 500px at 80% 20%, rgba(255, 120, 220, 0.12), transparent 55%),
+              radial-gradient(900px 600px at 50% 100%, rgba(48, 255, 214, 0.08), transparent 60%),
+              linear-gradient(180deg, #070b16, #050714 55%, #040510);
+  overflow: hidden;
+}
+
+.page-bg {
+  pointer-events: none;
+  position: absolute;
+  inset: -2px;
+  background:
+    radial-gradient(500px 300px at 15% 25%, rgba(86, 150, 255, 0.14), transparent 60%),
+    radial-gradient(420px 280px at 85% 35%, rgba(255, 95, 205, 0.12), transparent 60%);
+  filter: blur(10px);
+  opacity: 0.9;
+}
+
+.glass {
+  background: rgba(12, 18, 38, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.40);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 16px;
+}
+
+.form-shell {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 18px;
+  animation: fadeUp 420ms ease-out both;
+}
+
+.form-head {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.2px;
+  font-weight: 750;
+}
+
+.page-subtitle {
+  margin: 0;
+  color: rgba(233, 238, 252, 0.72);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.input-wrap {
+  display: grid;
+  margin: 10px;
+  gap: 12px;
+}
+
+.label {
+  font-size: 12px;
+  color: rgba(233, 238, 252, 0.65);
+  font-weight: 650;
+}
+
+.input,
+.select {
+  width: 100%;
+  background: rgba(8, 12, 26, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: rgba(233, 238, 252, 0.92);
+  border-radius: 12px;
+  padding: 12px 12px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.input:focus,
+.select:focus {
+  border-color: rgba(112, 176, 255, 0.55);
+  box-shadow: 0 0 0 4px rgba(112, 176, 255, 0.12);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 650;
+  color: rgba(233, 238, 252, 0.95);
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, opacity 160ms ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, rgba(98, 170, 255, 0.95), rgba(160, 110, 255, 0.85));
+  box-shadow: 0 12px 30px rgba(105, 160, 255, 0.18);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 40px rgba(105, 160, 255, 0.25);
+}
+.datetime{
+  font-family: inherit;
+  color: rgba(233, 238, 252, 0.95);
+  
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

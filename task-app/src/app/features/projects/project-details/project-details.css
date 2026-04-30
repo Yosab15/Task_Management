@@ -1,0 +1,119 @@
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.project-header h2 {
+  margin: 0;
+}
+
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px; /* المسافة بين الكروت */
+  padding: 10px;
+}
+
+.task {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+
+  transition: 0.2s;
+}
+
+.task:hover {
+  transform: scale(1.03);
+}
+
+.task-title {
+  font-size: 16px;
+}
+
+.empty {
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* badges */
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: white;
+}
+
+.todo {
+  background: #6b7280;
+}
+
+.progress {
+  background: #f59e0b;
+}
+
+.done {
+  background: #22c55e;
+}
+@media (max-width: 992px) {
+  .tasks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .tasks {
+    grid-template-columns: 1fr;
+  }
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 10px;
+  padding-top: 30px;
+}
+.column {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 12px;
+
+  min-height: 400px;
+}
+
+/* To Do */
+.column.todo h3 {
+  color: #6b7280;
+}
+
+/* In Progress */
+.column.progress h3 {
+  color: #f59e0b;
+}
+
+/* Done */
+.column.done h3 {
+  color: #22c55e;
+}
+
+.column h3 {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}

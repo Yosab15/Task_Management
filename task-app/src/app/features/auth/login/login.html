@@ -1,0 +1,38 @@
+<div class="login-box">
+  <p>Login</p>
+
+  <form (submit)="login(); $event.preventDefault()">
+
+    <div class="user-box">
+      <input
+        [(ngModel)]="username"
+        name="username"
+        required
+        type="text">
+      <label>Username</label>
+    </div>
+
+    <div class="user-box">
+      <input
+        [(ngModel)]="password"
+        name="password"
+        required
+        type="password">
+      <label>Password</label>
+    </div>
+
+    <button type="submit" class="login-btn">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      Login
+    </button>
+
+  </form>
+
+  <p>
+    Don't have an account?
+    <a routerLink="/register" class="a2">Sign up!</a>
+  </p>
+</div>

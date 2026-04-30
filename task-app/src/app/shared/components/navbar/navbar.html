@@ -1,0 +1,15 @@
+<nav class="navbar">
+
+  <div class="logo">
+    Task Manager
+  </div>
+
+  <div class="links">
+    <a routerLink="/" *ngIf="!isLoggedIn()">Login</a>
+    <a routerLink="/register" *ngIf="!isLoggedIn()">Register</a>
+    <a routerLink="/projects" *ngIf="isLoggedIn()">Projects</a>
+    <a routerLink="/tasks" *ngIf="isLoggedIn()">Tasks</a>
+    <a routerLink="/" (click)="logout()" *ngIf="isLoggedIn()">Logout</a>
+  </div>
+
+</nav>

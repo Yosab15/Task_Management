@@ -1,0 +1,90 @@
+<div class="saas-page">
+  <div class="page-bg"></div>
+
+  <div class="page-header">
+    <div class="title-wrap">
+      <h2 class="page-title">Tasks</h2>
+      <p class="page-subtitle">Track and manage tasks with a clean, modern workflow.</p>
+    </div>
+
+    <div class="header-actions glass">
+      <div class="filters">
+        <!-- Filter by Project -->
+        <div class="field">
+          <span class="field-label">Project</span>
+          <select (change)="onProjectChange($event)" class="select">
+            <option value="">All Projects</option>
+            <option value="1">Project 1</option>
+            <option value="2">Project 2</option>
+          </select>
+        </div>
+
+        <!-- Filter by Status -->
+        <div class="field">
+          <span class="field-label">Status</span>
+          <select (change)="onStatusChange($event)" class="select">
+            <option value="">All Status</option>
+            <option value="0">ToDo</option>
+            <option value="1">InProgress</option>
+            <option value="2">Done</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" [routerLink]="['/tasks/add']">
+        + Add Task
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Empty state -->
+    <div class="empty glass" *ngIf="tasks().length === 0">
+      <div class="empty-title">No tasks found</div>
+      <div class="empty-subtitle">Try changing filters or add a new task.</div>
+    </div>
+
+    <!-- List -->
+    <ng-container *ngIf="tasks().length > 0">
+      <div class="task-grid">
+        <div class="task-card glass" *ngFor="let t of tasks()">
+          <div class="task-top">
+            <div class="task-title">{{ t.title }}</div>
+
+            <span
+              class="status-badge"
+              [ngClass]="{
+              'todo': t.status === 0,
+              'progress': t.status === 1,
+              'done': t.status === 2
+              }"
+            >
+              {{ getStatusName(t.status) }}
+            </span>
+          </div>
+
+          <div class="task-meta">
+            <div class="meta-row">
+              <span class="meta-label">Due</span>
+              <span class="meta-value">
+              {{ t.dueDate | date:'yyyy-MM-dd' }}
+          </span>
+          </div>
+        </div>
+
+          <div class="task-actions">
+            <button class="btn btn-ghost" [routerLink]="['/tasks/edit', t.id]">
+              ✏ Edit
+            </button>
+            <button class="btn btn-danger" (click)="deleteTask(t.id)">
+              Delete
+            </button>
+          </div>
+
+          <hr>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+

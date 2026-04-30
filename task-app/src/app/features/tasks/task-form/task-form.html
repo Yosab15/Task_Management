@@ -1,0 +1,49 @@
+<div class="saas-page">
+  <div class="page-bg"></div>
+
+  <div class="form-shell glass">
+    <div class="form-head">
+      <h2 class="page-title">Add Task</h2>
+      <p class="page-subtitle">Fill in the details below to create a new task.</p>
+    </div>
+
+    <div class="form-grid">
+      <div class="input-wrap">
+        <label class="label">Title</label>
+        <input class="input" [(ngModel)]="task().title" placeholder="Title">
+      </div>
+
+      <div class="input-wrap">
+        <label class="label">Description</label>
+        <input class="input" [(ngModel)]="task().description" placeholder="Description">
+      </div>
+
+      <!-- ✅ بدلنا الـ input بـ dropdown -->
+      <div class="input-wrap">
+        <label class="label">Project</label>
+        <select class="select" [(ngModel)]="task().projectId">
+          <option [value]="0">Select Project</option>
+          <option *ngFor="let p of projects" [value]="p.id">{{ p.name }}</option>
+        </select>
+      </div>
+
+      <div class="input-wrap">
+        <label class="label">Status</label>
+        <select class="select" [(ngModel)]="task().status">
+          <option [value]="0">ToDo</option>
+          <option [value]="1">InProgress</option>
+          <option [value]="2">Done</option>
+        </select>
+      </div>
+
+      <div class="input-wrap datetime">
+        <label class="label">Due Date</label>
+        <input class="input datetime" [(ngModel)]="task().dueDate" type="date">
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" (click)="saveTask()">Add Task</button>
+      </div>
+    </div>
+  </div>
+</div>

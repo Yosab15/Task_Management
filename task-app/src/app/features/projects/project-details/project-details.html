@@ -1,0 +1,39 @@
+<div class="board">
+
+  <!-- TO DO -->
+  <div class="column todo">
+    <h3>To Do</h3>
+
+    <div class="card task"
+      *ngFor="let t of tasks().filter(x => x.status === 0)">
+
+      <div>{{ t.title }}</div>
+
+    </div>
+  </div>
+
+  <!-- IN PROGRESS -->
+  <div class="column progress">
+    <h3>In Progress</h3>
+
+    <div class="card task"
+      *ngFor="let t of tasks().filter(x => x.status === 1)">
+
+      <div>{{ t.title }}</div>
+
+    </div>
+  </div>
+
+  <!-- DONE -->
+  <div class="column done">
+    <h3>Done</h3>
+
+    <div class="card task"
+      *ngFor="let t of tasks().filter(x => x.status === 2)">
+
+      <div>{{ t.title }}</div>
+
+    </div>
+  </div>
+
+</div>
